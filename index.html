@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuesioner Wawancara Pakar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="form-header">
+            <div class="header-band"></div>
+            <h1>Kuesioner Wawancara Pakar</h1>
+            <p>Silakan isi detail karakteristik bibit. Jawaban Anda akan membantu dalam penilaian pakar.</p>
+        </header>
+
+        <!-- Page 1: Questions -->
+        <section id="page1" class="page active">
+            <form id="selectionForm">
+                <div id="questionsContainer">
+                    <!-- Questions will be injected here via JS -->
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-primary" onclick="goToPage2()">Lanjut</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Page 2: Confidence Levels -->
+        <section id="page2" class="page hidden">
+            <div class="section-title">
+                <h2>Tingkat Keyakinan</h2>
+                <p>Silakan tentukan tingkat keyakinan (MB) dan ketidakyakinan (MD) untuk setiap jawaban yang Anda pilih.</p>
+                <p class="subtitle">Skala 0 - 10</p>
+            </div>
+            
+            <form id="confidenceForm">
+                <div id="confidenceContainer">
+                    <!-- Confidence inputs will be injected here -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="goToPage1()">Kembali</button>
+                    <button type="submit" class="btn-primary">Kirim</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Results Page (Optional display) -->
+        <section id="resultsPage" class="page hidden">
+            <div class="card result-card">
+                <h2>Terima Kasih!</h2>
+                <p>Jawaban Anda telah direkam.</p>
+                <div class="form-actions" style="justify-content: center; gap: 10px;">
+                    <button type="button" class="btn-primary" onclick="generatePDF()">Download PDF</button>
+                    <button type="button" class="btn-secondary" onclick="location.reload()">Isi Ulang</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hidden PDF Template -->
+        <div id="pdfReport" style="display: none;">
+            <div class="pdf-header">
+                <h2>Laporan Wawancara Pakar</h2>
+                <p>Tanggal: <span id="pdfDate"></span></p>
+                <hr>
+            </div>
+            <div id="pdfContent">
+                <!-- Data will be injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
